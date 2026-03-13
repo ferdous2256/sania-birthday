@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bou 🎂</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Parisienne&family=Dancing+Script:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── GLOBAL LAYERS ── -->
+  <div id="global-stars"></div>
+  <div id="global-petals"></div>
+  <div class="unlock-flash" id="unlockFlash"></div>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 1 — LOCK PAGE                              ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-lock" class="site-section">
+    <div class="lock-glow"></div>
+    <div class="lock-icon">🔐</div>
+    <p class="lock-poem-hint">Roses are red, violets are blue...</p>
+    <p class="lock-prompt">...complete it to enter ♡</p>
+    <p class="lock-sub">Type her answer below</p>
+    <div class="lock-input-wrap">
+      <input
+        class="lock-input"
+        id="lockInput"
+        type="text"
+        placeholder="do you know..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button class="lock-btn" onclick="checkPassword()">Unlock ♡</button>
+      <p class="lock-error" id="lockError">Hmm, that's not quite right... try again 🥺</p>
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 2 — CINEMATIC INTRO                        ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-intro" class="site-section">
+    <p class="intro-label" id="introLabel">a letter for</p>
+    <div class="intro-name" id="introName">
+      <span class="intro-name-letter">S</span>
+      <span class="intro-name-letter">a</span>
+      <span class="intro-name-letter">n</span>
+      <span class="intro-name-letter">i</span>
+      <span class="intro-name-letter">a</span>
+    </div>
+    <div class="intro-name-glow" id="introGlow"></div>
+    <p class="intro-subtitle" id="introSubtitle">Happy Birthday, Babui ♡</p>
+    <p class="intro-date"     id="introDate">14th March · The most special day</p>
+    <div class="intro-hearts" id="introHearts">
+      <span class="intro-heart">🩷</span>
+      <span class="intro-heart">💜</span>
+      <span class="intro-heart">🌸</span>
+      <span class="intro-heart">💜</span>
+      <span class="intro-heart">🩷</span>
+    </div>
+    <button class="intro-begin-btn" id="introBeginBtn" onclick="nextSection()">
+      Begin our journey ♡
+    </button>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 3 — LOVE LETTER                            ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-letter" class="site-section">
+    <div class="letter-envelope-wrap">
+
+      <p class="letter-tag">✦ from my heart to yours ✦</p>
+
+      <div class="letter-card">
+        <div class="letter-body" id="letterBody">
+          <span class="letter-cursor" id="letterCursor"></span>
+        </div>
+        <div class="letter-signature" id="letterSignature">
+          <span class="letter-signature-name">Forever yours ♡</span>
+          <span class="letter-signature-sub">— your Babui, always</span>
+        </div>
+      </div>
+
+      <button class="letter-next-btn" id="letterNextBtn" onclick="nextSection()">
+        Continue our story →
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTIONS 4–14 — PLACEHOLDERS                       ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 4 — OUR STORY TIMELINE                      ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-timeline" class="site-section">
+
+    <div class="timeline-intro">
+      <span class="timeline-intro-label">✦ every beginning has a date ✦</span>
+      <h2 class="timeline-intro-title">Our little <em>story</em></h2>
+    </div>
+
+    <div class="timeline-wrap" id="timelineWrap">
+      <!-- built by JS -->
+    </div>
+
+    <button class="timeline-next-btn" id="timelineNextBtn" onclick="nextSection()">
+      There's more to explore →
+    </button>
+
+  </section>
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 5 — FLIP CARD MEMORIES                     ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-flipcards" class="site-section">
+
+    <div class="flip-intro">
+      <span class="flip-intro-label">✦ our moments ✦</span>
+      <h2 class="flip-intro-title">Little <em>memories</em></h2>
+      <p class="flip-intro-hint">Tap each card to reveal what's inside ♡</p>
+    </div>
+
+    <div class="flip-grid" id="flipGrid"></div>
+
+    <div class="flip-progress-wrap" id="flipProgressWrap">
+      <span class="flip-progress-label" id="flipProgressLabel">Flip all cards to continue</span>
+      <div class="flip-progress-bar">
+        <div class="flip-progress-fill" id="flipProgressFill"></div>
+      </div>
+    </div>
+
+    <button class="flip-next-btn" id="flipNextBtn" onclick="nextSection()">
+      Keep going →
+    </button>
+
+  </section>
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 6 — BUBBLE POP                             ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-bubbles" class="site-section">
+
+    <div class="bubble-intro">
+      <span class="bubble-intro-label">✦ things I adore about you ✦</span>
+      <h2 class="bubble-intro-title">Pop every <em>bubble</em></h2>
+      <p class="bubble-intro-hint">Each one holds something I love about you 🩷</p>
+    </div>
+
+    <div class="bubble-arena" id="bubbleArena"></div>
+
+    <p class="bubble-counter" id="bubbleCounter"></p>
+
+    <button class="bubble-next-btn" id="bubbleNextBtn" onclick="nextSection()">
+      Continue the journey →
+    </button>
+
+  </section>
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 7 — RAMADAN BIRTHDAY MESSAGE               ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-ramadan" class="site-section">
+
+    <!-- floating stars -->
+    <div class="ramadan-stars" id="ramadanStars"></div>
+
+    <span class="ramadan-label ramadan-reveal">✦ Ramadan Mubarak, Babui ✦</span>
+
+    <div class="ramadan-moon-wrap ramadan-reveal">
+      <span class="ramadan-moon" id="ramadanMoon">🌙</span>
+    </div>
+
+    <div class="ramadan-divider ramadan-reveal">✦ ✦ ✦</div>
+
+    <h2 class="ramadan-heading ramadan-reveal">
+      A birthday in the <em>holiest</em> month
+    </h2>
+
+    <p class="ramadan-msg ramadan-reveal">
+      Your birthday falls in Ramadan this year — a month of blessings, reflection, and closeness to Allah.
+      And somehow, that makes it even more beautiful.
+    </p>
+
+    <p class="ramadan-msg ramadan-reveal">
+      In a month where every dua is answered, every good deed multiplied, and every night holds peace —
+      <em>you were born.</em> I don't think that's a coincidence.
+    </p>
+
+    <div class="ramadan-quote-box ramadan-reveal">
+      <p>Even in a month full of blessings, you are my greatest blessing of all.</p>
+    </div>
+
+    <p class="ramadan-msg ramadan-reveal">
+      I make dua for you every day, Bou — for your happiness, your health, your dreams.
+      May Allah keep you smiling always, and may this Ramadan birthday bring you
+      more barakah than you can count. 🤲
+    </p>
+
+    <button class="ramadan-next-btn" id="ramadanNextBtn" onclick="nextSection()">
+      There's still more ♡ →
+    </button>
+
+  </section>
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 8 — PROMISES                               ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-promises" class="site-section">
+
+    <div class="promises-intro">
+      <span class="promises-intro-label">✦ words I mean with everything ✦</span>
+      <h2 class="promises-intro-title">My <em>promises</em> to you</h2>
+    </div>
+
+    <div class="promises-container" id="promisesContainer"></div>
+
+    <button class="promises-next-btn" id="promisesNextBtn" onclick="nextSection()">
+      Almost there →
+    </button>
+
+  </section>
+  <!-- ╔══════════════════════════════════════════════════════╗
+       ║  SECTION 9 — POLAROID PHOTO GALLERY                 ║
+       ╚══════════════════════════════════════════════════════╝ -->
+  <section id="section-gallery" class="site-section">
+
+    <div class="gallery-intro">
+      <span class="gallery-intro-label">✦ our little world ✦</span>
+      <h2 class="gallery-intro-title">Our <em>moments</em></h2>
+      <p class="gallery-intro-hint">Tap any photo to add a picture 📷</p>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <button class="gallery-next-btn" id="galleryNextBtn" onclick="nextSection()">
+      The best parts are still ahead →
+    </button>
+
+  </section>
+  <!-- SECTION 10 — BIRTHDAY CAKE -->
+  <section id="section-cake" class="site-section">
+    <div id="cakeFireworks" class="cake-fireworks"></div>
+    <div class="cake-intro">
+      <span class="cake-label">✦ happy birthday ✦</span>
+      <h2 class="cake-title">Blow out your <em>candles</em></h2>
+    </div>
+    <div class="cake-wrap" id="cakeWrap">
+      <!-- top tier -->
+      <div class="cake-tier cake-tier-top">
+        <div class="candles-row">
+          <div class="candle" onclick="blowCandle(this)">
+            <div class="candle-body" style="background:linear-gradient(180deg,#e8849a,#c4527a)"></div>
+            <div class="candle-flame">🔥</div>
+            <div class="candle-smoke">〜</div>
+          </div>
+          <div class="candle" onclick="blowCandle(this)">
+            <div class="candle-body" style="background:linear-gradient(180deg,#b06bd4,#7b3fa0)"></div>
+            <div class="candle-flame">🔥</div>
+            <div class="candle-smoke">〜</div>
+          </div>
+          <div class="candle" onclick="blowCandle(this)">
+            <div class="candle-body" style="background:linear-gradient(180deg,#d4a574,#a0724a)"></div>
+            <div class="candle-flame">🔥</div>
+            <div class="candle-smoke">〜</div>
+          </div>
+        </div>
+        <div class="cake-layer" style="background:linear-gradient(135deg,#8b1a4a,#c4527a);height:55px;border-radius:12px 12px 0 0;">
+          <span class="cake-deco">♡ ♡ ♡</span>
+        </div>
+      </div>
+      <!-- middle tier -->
+      <div class="cake-tier">
+        <div class="cake-layer" style="background:linear-gradient(135deg,#7b3fa0,#b06bd4);height:65px;">
+          <span class="cake-deco">✦ Sania ✦</span>
+        </div>
+      </div>
+      <!-- bottom tier -->
+      <div class="cake-tier">
+        <div class="cake-layer" style="background:linear-gradient(135deg,#5a1a3a,#8b1a4a);height:75px;border-radius:0 0 16px 16px;">
+          <span class="cake-deco">🌸 14 March 🌸</span>
+        </div>
+      </div>
+      <!-- plate -->
+      <div class="cake-plate"></div>
+    </div>
+    <p class="cake-msg" id="cakeMsg">Tap each candle to blow it out 🕯️</p>
+    <button class="cake-next-btn" id="cakeNextBtn" onclick="nextSection()">Open your gift →</button>
+  </section>
+  <!-- SECTION 11 — GIFT BOX -->
+  <section id="section-gift" class="site-section">
+    <div class="gift-intro">
+      <span class="gift-label">✦ something for you ✦</span>
+      <h2 class="gift-title">Your <em>gift</em>, Babui</h2>
+    </div>
+    <div class="gift-box" id="giftBox" onclick="openGift()">
+      <div class="gift-lid">
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-bow">🎀</div>
+      </div>
+      <div class="gift-body">
+        <div class="gift-ribbon-v"></div>
+        <span class="gift-shake-hint">tap to open ♡</span>
+      </div>
+    </div>
+    <div class="gift-reveal" id="giftReveal">
+      <p class="gift-reveal-emoji">💜</p>
+      <p class="gift-reveal-title">You already have it</p>
+      <p class="gift-reveal-msg">
+        My heart. My time. My prayers.<br>
+        Everything I am — it's always been yours, Bou.<br>
+        Happy Birthday. I love you more than words.
+      </p>
+    </div>
+    <button class="gift-next-btn" id="giftNextBtn" onclick="nextSection()">One more thing →</button>
+  </section>
+  <!-- SECTION 12 — MAKE A WISH -->
+  <section id="section-wish" class="site-section">
+    <div class="wish-sky" id="wishSky"></div>
+    <div class="wish-intro">
+      <span class="wish-label">✦ the night is yours ✦</span>
+      <h2 class="wish-title">Make a <em>wish</em></h2>
+      <p class="wish-hint">Type your birthday wish and send it to the stars</p>
+    </div>
+    <div class="wish-input-wrap">
+      <input type="text" id="wishInput" class="wish-input" placeholder="I wish for..." maxlength="80" />
+      <button class="wish-send-btn" id="wishSendBtn" onclick="sendWish()">Send to the stars ✨</button>
+    </div>
+    <button class="wish-next-btn" id="wishNextBtn" onclick="nextSection()">Almost at the end ♡ →</button>
+  </section>
+  <!-- SECTION 13 — THE RING PROMISE -->
+  <section id="section-ring" class="site-section">
+    <div id="ringFireworks" class="ring-fireworks"></div>
+    <div class="ring-intro">
+      <span class="ring-label">✦ 24th January ✦</span>
+    </div>
+    <div class="ring-emoji-wrap">
+      <span class="ring-emoji">💍</span>
+    </div>
+    <div class="ring-lines">
+      <p class="ring-line" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.3rem);color:var(--lilac);">We said it was just for fun.</p>
+      <p class="ring-line" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.3rem);color:var(--lilac);">Two years later — I still wear mine every single day.</p>
+      <p class="ring-line ring-line-big">It was never just for fun.</p>
+      <p class="ring-line" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.3rem);color:var(--cream);margin-top:8px;">It was a promise I kept before I even knew I was making one.</p>
+      <div class="ring-poem ring-line">
+        <p class="ring-poem-line">Roses are red, violets are blue —</p>
+        <p class="ring-poem-line ring-poem-reply">do you know I love you? 💜</p>
+      </div>
+    </div>
+    <button class="ring-next-btn" id="ringNextBtn" onclick="nextSection()">See the credits ♡</button>
+  </section>
+  <!-- SECTION 14 — END CREDITS -->
+  <section id="section-credits" class="site-section">
+    <div class="credits-wrap">
+      <div class="credits-roll" id="creditsRoll">
+        <p class="credits-top-tag">✦ a film by your Babui ✦</p>
+
+        <div class="credits-block">
+          <p class="credits-role">Starring</p>
+          <p class="credits-name">Sania</p>
+          <p class="credits-sub">The most beautiful person in my world</p>
+        </div>
+
+        <div class="credits-block">
+          <p class="credits-role">Also Starring</p>
+          <p class="credits-name">Her Babui</p>
+          <p class="credits-sub">Completely, hopelessly in love with her</p>
+        </div>
+
+        <div class="credits-block">
+          <p class="credits-role">Special Appearances</p>
+          <p class="credits-sub">Her smile · Her angry face · Her crazy dance</p>
+          <p class="credits-sub">The gym muscles · The bitter little talks</p>
+          <p class="credits-sub">Her hair · Her smell · Her warmth</p>
+        </div>
+
+        <div class="credits-block">
+          <p class="credits-role">Moments That Changed Everything</p>
+          <p class="credits-sub">5th January — the night we first talked</p>
+          <p class="credits-sub">18th January — the first time I saw you</p>
+          <p class="credits-sub">19th January — the day we became us</p>
+          <p class="credits-sub">24th January — the rings we said were just for fun</p>
+          <p class="credits-sub">5th June — our secret day ♡</p>
+          <p class="credits-sub">14th March — the day you were born</p>
+        </div>
+
+        <div class="credits-block">
+          <p class="credits-role">Promises Made</p>
+          <p class="credits-sub">All 10 of them · For life</p>
+        </div>
+
+        <div class="credits-block">
+          <p class="credits-role">Dedicated to</p>
+          <p class="credits-name">My Bou</p>
+          <p class="credits-sub">My safe place · My angel · My home</p>
+        </div>
+
+        <div class="credits-block">
+          <p class="credits-role">Written, Directed & Felt with all his heart by</p>
+          <p class="credits-name">Your Babui</p>
+        </div>
+
+        <p class="credits-tagline">"Roses are red, violets are blue —<br><em>do you know I love you?</em>"</p>
+
+        <p class="credits-end-year">14 · 03 · 2026</p>
+      </div>
+
+      <div class="credits-final" id="creditsFinal">
+        <p class="credits-final-big">Happy Birthday</p>
+        <p class="credits-final-name">Sania 💜</p>
+        <p class="credits-final-sub">My Bou. Always.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
