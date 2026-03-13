@@ -1540,7 +1540,7 @@ body {
 /* candles */
 .candles-row { display:flex; gap:20px; margin-bottom:4px; z-index:3; }
 .candle {
-  display:flex; flex-direction:column; align-items:center;
+  display:flex; flex-direction:column-reverse; align-items:center;
   cursor:pointer; position:relative;
 }
 .candle-body {
@@ -1548,7 +1548,7 @@ body {
   box-shadow: inset -2px 0 4px rgba(0,0,0,0.3);
 }
 .candle-flame {
-  font-size:1.3rem; margin-bottom:-2px; margin-top:-4px;
+  font-size:1.3rem; margin-bottom:-4px; margin-top:0;
   animation: flicker 0.4s ease-in-out infinite alternate;
 }
 @keyframes flicker {
