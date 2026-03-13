@@ -1451,6 +1451,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .polaroid-caption {
@@ -1903,4 +1904,141 @@ body {
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(1rem,2.5vw,1.3rem);
   font-style:italic; color:var(--lilac);
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  MOBILE — iPhone 14 Pro Max (430px) & all phones        ║
+   ╚══════════════════════════════════════════════════════════╝ */
+
+/* ── Meta viewport fix: prevent text inflation on iOS ── */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* ── Safe area insets (notch / home bar) ── */
+.site-section {
+  padding-top:    max(60px, env(safe-area-inset-top)    + 40px);
+  padding-bottom: max(60px, env(safe-area-inset-bottom) + 40px);
+  padding-left:   max(20px, env(safe-area-inset-left)   + 16px);
+  padding-right:  max(20px, env(safe-area-inset-right)  + 16px);
+}
+
+@media (max-width: 480px) {
+
+  /* ── Section base ── */
+  .site-section { padding: 48px 20px; gap: 20px; }
+
+  /* ── LOCK ── */
+  .lock-glow { width: 300px; height: 300px; }
+  .lock-input { font-size: 1.1rem; padding: 14px 20px; }
+  .lock-btn   { padding: 12px 36px; font-size: 0.82rem; }
+
+  /* ── INTRO ── */
+  .intro-name-letter { font-size: clamp(4rem, 18vw, 5.5rem); }
+  .intro-subtitle    { font-size: clamp(1.3rem, 5vw, 1.8rem); }
+  .intro-hearts      { font-size: 1.1rem; gap: 10px; }
+  .intro-begin-btn   { padding: 12px 36px; font-size: 1rem; }
+  .intro-date        { margin-bottom: 28px; }
+
+  /* ── LETTER ── */
+  .letter-card {
+    padding: 28px 20px 32px;
+    margin: 0;
+    border-radius: 8px;
+  }
+  .letter-body  { font-size: clamp(0.95rem, 2.8vw, 1.1rem); line-height: 1.85; }
+  .letter-salutation { font-size: clamp(1.1rem, 3.5vw, 1.4rem); }
+
+  /* ── TIMELINE ── */
+  .timeline-spine { left: 16px; }
+  .tl-item { gap: 8px; }
+  .tl-event { font-size: 0.95rem; }
+  .tl-date  { font-size: 0.72rem; }
+  .tl-note  { font-size: 0.88rem; }
+
+  /* ── FLIP CARDS ── */
+  .flip-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .flip-card-wrap { height: 150px; }
+  .flip-front-emoji { font-size: 1.6rem; }
+  .flip-front-label { font-size: 0.8rem; }
+  .flip-back-text   { font-size: 0.78rem; line-height: 1.4; }
+
+  /* ── BALLOONS ── */
+  .bubble-arena { height: 380px; }
+  .bubble-intro-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+
+  /* ── RAMADAN ── */
+  .ramadan-moon  { font-size: 4rem; }
+  .ramadan-heading { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+  .ramadan-msg   { font-size: clamp(0.95rem, 2.5vw, 1.1rem); padding: 0 4px; }
+  .ramadan-quote-box { padding: 16px 18px; }
+  .ramadan-quote-box p { font-size: clamp(1rem, 3vw, 1.3rem); }
+
+  /* ── PROMISES ── */
+  .promise-item  { padding: 14px 16px; gap: 12px; }
+  .promise-emoji { font-size: 1.3rem; }
+  .promise-text  { font-size: clamp(0.92rem, 2.5vw, 1.05rem); }
+  .promises-intro-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+
+  /* ── GALLERY ── */
+  .gallery-grid  { grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 100%; }
+  .polaroid      { padding: 7px 7px 28px; }
+  .polaroid-caption { font-size: 0.78rem; margin-top: 5px; }
+  .gallery-intro-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+
+  /* ── CAKE ── */
+  .cake-tier:nth-child(1) .cake-layer { width: 160px; height: 48px; }
+  .cake-tier:nth-child(2) .cake-layer { width: 210px; height: 56px; }
+  .cake-tier:nth-child(3) .cake-layer { width: 260px; height: 64px; }
+  .cake-plate { width: 275px; }
+  .candles-row { gap: 14px; }
+  .cake-deco  { font-size: 0.8rem; }
+  .cake-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+
+  /* ── GIFT ── */
+  .gift-box   { width: 140px; }
+  .gift-body  { height: 110px; }
+  .gift-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+  .gift-reveal-msg { font-size: clamp(0.95rem, 2.5vw, 1.1rem); }
+
+  /* ── WISH ── */
+  .wish-title { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+  .wish-input { font-size: 1rem; padding: 14px 16px; }
+  .wish-send-btn { padding: 12px 28px; font-size: 0.95rem; width: 100%; }
+
+  /* ── RING ── */
+  .ring-emoji  { font-size: 4rem; }
+  .ring-line-big { font-size: clamp(1.3rem, 5vw, 1.9rem); }
+  .ring-poem   { padding: 14px 16px; }
+  .ring-lines  { gap: 10px; padding: 0 4px; }
+
+  /* ── CREDITS ── */
+  .credits-roll    { padding: 0 20px; }
+  .credits-block   { margin-bottom: 40px; }
+  .credits-name    { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+  .credits-sub     { font-size: clamp(0.85rem, 2.5vw, 1rem); }
+  .credits-tagline { font-size: clamp(1.1rem, 4vw, 1.5rem); margin: 36px 0; }
+  .credits-final-name { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+
+  /* ── all next buttons consistent size ── */
+  .ramadan-next-btn, .promises-next-btn, .gallery-next-btn,
+  .cake-next-btn, .gift-next-btn, .wish-next-btn,
+  .ring-next-btn, .bubble-next-btn, .flip-next-btn,
+  .timeline-next-btn, .intro-begin-btn {
+    padding: 13px 36px;
+    font-size: 1rem;
+    width: auto;
+    min-width: 200px;
+    text-align: center;
+  }
+}
+
+/* ── Tap highlight fix for iOS (no grey flash on tap) ── */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ── Input zoom fix: iOS zooms in if font < 16px ── */
+input, textarea, select {
+  font-size: 16px !important;
+}
+/* but keep our styled inputs looking right */
+.lock-input, .wish-input {
+  font-size: 16px !important;
 }

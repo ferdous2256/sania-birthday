@@ -229,12 +229,10 @@ function runLetterAnimation() {
 
   function typeNextBlock() {
     if (blockIndex >= LETTER_CONTENT.length) {
-      // all done — show signature then next button
       setTimeout(() => sigEl.classList.add('show'),   400);
       setTimeout(() => nextBtn.classList.add('show'), 1400);
-      // hide cursor
       if (cursor.parentNode) cursor.style.display = 'none';
-      letterAnimating = false;
+      letterAnimating = false;  // ← reset so letter can replay
       return;
     }
 
@@ -895,12 +893,12 @@ function showNextPromise() {
    SECTION 9 — POLAROID PHOTO GALLERY
 ============================================================ */
 const GALLERY_ITEMS = [
-  { caption: 'The first day 🌟',       rotation: -3  },
-  { caption: 'My favourite smile ♡',   rotation:  2  },
-  { caption: 'Us, always 💑',          rotation: -2  },
-  { caption: 'This moment 🥹',         rotation:  3  },
-  { caption: 'My whole world 🌸',      rotation: -1  },
-  { caption: 'Forever this 💜',        rotation:  2  },
+  { src: 'img/F344AB54-F789-425D-91D5-3B2EDEE6AC55.JPG', caption: 'Us ♡',                rotation: -3 },
+  { src: 'img/IMG_2532.GIF',                              caption: 'This energy 😄',       rotation:  2 },
+  { src: 'img/IMG_6736.jpg',                              caption: 'My favourite smile ♡', rotation: -2 },
+  { src: 'img/IMG_6767.jpg',                              caption: 'This moment 🥹',        rotation:  3 },
+  { src: 'img/IMG_6864.jpg',                              caption: 'My whole world 🌸',     rotation: -1 },
+  { src: 'img/IMG_7517.jpg',                              caption: 'Forever this 💜',       rotation:  2 },
 ];
 
 function buildGallery() {
@@ -915,41 +913,18 @@ function buildGallery() {
     card.classList.add('polaroid');
     card.style.setProperty('--rot', item.rotation + 'deg');
     card.innerHTML = `
-      <div class="polaroid-photo" id="polaroidPhoto${idx}">
-        <div class="polaroid-placeholder">
-          <span class="polaroid-placeholder-icon">📷</span>
-          <span class="polaroid-placeholder-hint">tap to add</span>
-        </div>
-        <img class="polaroid-img" id="polaroidImg${idx}" style="display:none" />
+      <div class="polaroid-photo">
+        <img class="polaroid-img" src="${item.src}" alt="${item.caption}" />
       </div>
       <p class="polaroid-caption">${item.caption}</p>
-      <input type="file" accept="image/*" class="polaroid-file-input" id="polaroidFile${idx}"
-        onchange="loadPolaroidPhoto(event, ${idx})" style="display:none" />
     `;
-    card.querySelector('.polaroid-photo').addEventListener('click', () => {
-      document.getElementById('polaroidFile' + idx).click();
-    });
     grid.appendChild(card);
-
     setTimeout(() => card.classList.add('visible'), 150 + idx * 140);
   });
 
   setTimeout(() => nextBtn.classList.add('show'), 150 + GALLERY_ITEMS.length * 140 + 500);
 }
 
-function loadPolaroidPhoto(event, idx) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const img  = document.getElementById('polaroidImg' + idx);
-    const ph   = document.querySelector(`#polaroidPhoto${idx} .polaroid-placeholder`);
-    img.src = e.target.result;
-    img.style.display = 'block';
-    if (ph) ph.style.display = 'none';
-  };
-  reader.readAsDataURL(file);
-}
 
 /* ============================================================
    SECTION 10 — BIRTHDAY CAKE
@@ -960,10 +935,10 @@ function buildCake() {
   const nextBtn = document.getElementById('cakeNextBtn');
   if (!cakeEl) return;
 
-  // reset flames
+  // reset candles
+  cakeEl.querySelectorAll('.candle').forEach(c => { c.dataset.blown = 'false'; });
   cakeEl.querySelectorAll('.candle-flame').forEach(f => {
-    f.style.display  = 'block';
-    f.style.opacity  = '1';
+    f.style.opacity    = '1';
     f.style.transition = '';
   });
   cakeEl.querySelectorAll('.candle-smoke').forEach(s => { s.style.opacity = '0'; });
@@ -976,11 +951,12 @@ function buildCake() {
 }
 
 function blowCandle(el) {
+  if (el.dataset.blown === 'true') return;  // already blown
+  el.dataset.blown = 'true';
+
   const flame = el.querySelector('.candle-flame');
   const smoke = el.querySelector('.candle-smoke');
-  if (!flame || flame.style.opacity === '0') return;
 
-  // blow out
   flame.style.transition = 'opacity 0.3s ease';
   flame.style.opacity    = '0';
   smoke.style.transition = 'opacity 0.3s ease';
@@ -1184,15 +1160,20 @@ function buildRingSection() {
    SECTION 14 — END CREDITS
 ============================================================ */
 function buildCredits() {
-  const roll    = document.getElementById('creditsRoll');
-  const final   = document.getElementById('creditsFinal');
+  const roll  = document.getElementById('creditsRoll');
+  const final = document.getElementById('creditsFinal');
   if (!roll) return;
+
+  // restart scroll animation cleanly
   roll.style.animation = 'none';
-  roll.offsetHeight; // reflow
-  roll.style.animation = '';
-  final.style.opacity  = '0';
+  roll.offsetHeight;   // force reflow
+  roll.style.removeProperty('animation');
+
+  final.style.transition = 'none';
+  final.style.opacity    = '0';
+
   setTimeout(() => {
     final.style.transition = 'opacity 2s ease';
     final.style.opacity    = '1';
-  }, 12000);
+  }, 13000);
 }
